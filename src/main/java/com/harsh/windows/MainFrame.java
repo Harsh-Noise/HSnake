@@ -57,6 +57,8 @@ public class MainFrame extends javax.swing.JFrame {
     Level[] currentRun = {};
     int totalScore = 0;
     
+    boolean inHighScore = false;
+    
     
     /**
      * Creates new form MainFrame
@@ -221,49 +223,51 @@ public class MainFrame extends javax.swing.JFrame {
             //System.out.println("Breaking out of gameplay loop");
             
             //if there's a new high score
-            //game.setPoints(99999999);
             if (game.getPoints() > level.getScoreThree()) {
-                HighScorePopup popup = new HighScorePopup();
-                try{
-                    if (game.getPoints() > level.getScoreTwo()) {
-                        if (game.getPoints() > level.getScoreOne()) {
-                            
-                            //gold
-                            level.setScoreThree(level.getScoreTwo());
-                            level.setNameThree(level.getNameTwo());
-                            
-                            level.setScoreTwo(level.getScoreOne());
-                            level.setNameTwo(level.getNameOne());
-                            
-                            level.setScoreOne(game.getPoints());
-                            level.setNameOne("NEW");
-                            popup = new HighScorePopup(this, true, level, 1);
-                            popup.setVisible(true);
-                        }else{
-                            
-                            //silver
-                            level.setScoreThree(level.getScoreTwo());
-                            level.setNameThree(level.getNameTwo());
-                            
-                            level.setScoreTwo(game.getPoints());
-                            level.setNameTwo("NEW");
-                            popup = new HighScorePopup(this, true, level, 2);
+                inHighScore = true;
+                SwingUtilities.invokeLater(() -> {
+                    HighScorePopup popup = new HighScorePopup();
+                    try {
+                        if (game.getPoints() > level.getScoreTwo()) {
+                            if (game.getPoints() > level.getScoreOne()) {
+
+                                //gold
+                                level.setScoreThree(level.getScoreTwo());
+                                level.setNameThree(level.getNameTwo());
+
+                                level.setScoreTwo(level.getScoreOne());
+                                level.setNameTwo(level.getNameOne());
+
+                                level.setScoreOne(game.getPoints());
+                                level.setNameOne("NEW");
+                                popup = new HighScorePopup(this, true, level, 1);
+                                popup.setVisible(true);
+                            } else {
+
+                                //silver
+                                level.setScoreThree(level.getScoreTwo());
+                                level.setNameThree(level.getNameTwo());
+
+                                level.setScoreTwo(game.getPoints());
+                                level.setNameTwo("NEW");
+                                popup = new HighScorePopup(this, true, level, 2);
+                                popup.setVisible(true);
+                            }
+                        } else {
+
+                            //bronze
+                            level.setScoreThree(game.getPoints());
+                            level.setNameThree("NEW");
+                            popup = new HighScorePopup(this, true, level, 3);
                             popup.setVisible(true);
                         }
-                    }else{
-                        
-                        //bronze
-                        level.setScoreThree(game.getPoints());
-                        level.setNameThree("NEW");
-                        popup = new HighScorePopup(this, true, level, 3);
-                        popup.setVisible(true);
+
+                    } catch (ParseException e) {
+                        System.out.println("[!!!] Parse Exception caught while trying to display leaderboard");
                     }
                     
-                }catch(ParseException e){
-                    System.out.println("[!!!] Parse Exception caught while trying to display leaderboard");
-                }
-                
-                while(popup.isVisible()){
+                });                
+                while(inHighScore){
                     try {
                         Thread.sleep(100);
                     } catch (InterruptedException ex) {
@@ -291,24 +295,21 @@ public class MainFrame extends javax.swing.JFrame {
     
     private void onLevelEnd() {
         try {
+            levelMusic.stop();
+            levelMusic.close();
             if(game.isWin()){
-                levelMusic.stop();
+                game.setIsWin(false);
                 playSound(celebrate);
                 Thread.sleep(2000);
-                totalScore += game.getPoints();
-                game.endGame();
-                game.setIsOver(false);
-                game.setIsWin(false);
-                Thread.sleep(100);
+                totalScore += (int)(1.1 * game.getPoints());
             }else{
-                levelMusic.stop();
                 playSound(death);
                 Thread.sleep(2000);
                 totalScore += game.getPoints();
-                game.endGame();
-                game.setIsOver(false);
-                Thread.sleep(100);
             }
+            game.endGame();
+            game.setIsOver(false);
+            Thread.sleep(100);
         } catch (InterruptedException ex) {
             System.getLogger(MainFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
@@ -459,6 +460,14 @@ public class MainFrame extends javax.swing.JFrame {
 
     public void setCurrentRun(Level[] currentRun) {
         this.currentRun = currentRun;
+    }
+
+    public boolean isInHighScore() {
+        return inHighScore;
+    }
+
+    public void setInHighScore(boolean inHighScore) {
+        this.inHighScore = inHighScore;
     }
     
     

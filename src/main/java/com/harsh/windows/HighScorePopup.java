@@ -191,9 +191,14 @@ public class HighScorePopup extends javax.swing.JDialog {
             }
             level.createLevelFile(null);
             this.setVisible(false);
+            parent.setInHighScore(false);
         }else{
-            SubmitButton.setText("Confirm initials [" + (String)NewInitials.getValue() + "]?");
-            confirmer = true;
+            if((String)NewInitials.getValue() == null){
+                SubmitButton.setText("Please enter initials");
+            }else{
+                SubmitButton.setText("Confirm initials [" + (String)NewInitials.getValue() + "]?");
+                confirmer = true;
+            }
         }
     }//GEN-LAST:event_SubmitButtonActionPerformed
 

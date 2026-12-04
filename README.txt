@@ -15,7 +15,7 @@ HSnake is my take on the classic Snake type game, with custom levels, enemies, a
     "sudo dnf install java-25-openjdk" should do the trick on Fedora based systems. For others I am certain similar packages exist, and should be easy to find.
 
     >no main manifest attribute
-    Make sure you are running HSnake.jar. Maven will export a similar file named "SnakeGame-1.0-SNAPSHOT.jar" but this is an incomplete remnant of the packaging process with no link to the main class (where the code should start running from.)
+    Make sure you are running HSnake.jar. Maven will export a similar file named "SnakeGame-v#.#.#.jar" but this is an incomplete remnant of the packaging process with no link to the main class (where the code should start running from.)
 
     >java.lang.UnsupportedClassVersionError
     This may indicate you have an outdated version of Java. HSnake was compiled against Java 17, and the JRE is prefectly backwards compatable. As long as you have a JDK version of 17 or higher you should not face this error. Run "java -version"

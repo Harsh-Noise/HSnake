@@ -16,6 +16,8 @@ import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineEvent;
+import javax.sound.sampled.LineListener;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
@@ -88,7 +90,19 @@ public class Sound {
                     = AudioSystem.getAudioInputStream(decodedFormat, oggStream);
             clip = AudioSystem.getClip();
             clip.open(pcmStream);
+            clip.addLineListener(new LineListener() {
+                @Override
+                public void update(LineEvent event) {
+                    if (event.getType() == LineEvent.Type.STOP) {
+                        clip.close();
+                    }
+                }
+            });
         }
+    }
+    
+    public void close(){
+        clip.close();
     }
     
     public void play() {
@@ -96,15 +110,6 @@ public class Sound {
         clip.setFramePosition(0);
         new Thread(() -> {
             clip.start();
-            //System.out.println("clip started!");
-            while(true){
-                if(clip.getMicrosecondPosition() == clip.getMicrosecondLength())
-                    break;
-                if(!running){
-                    //System.out.println("Breaking out of music");
-                    break;
-                }
-            }
         }).start();
     }
     public void pause(){
@@ -115,12 +120,6 @@ public class Sound {
         running = true;
         new Thread(() -> {
             clip.start();
-            while(true){
-                if(clip.getMicrosecondPosition() == clip.getMicrosecondLength())
-                    break;
-                if(!running)
-                    break;
-            }
         }).start();
     }
     public void stop(){

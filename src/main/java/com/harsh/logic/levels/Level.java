@@ -66,8 +66,7 @@ public class Level {
         nameTwo = "TAD";
         scoreTwo = 5000;
         nameThree = "LIZ";
-        //scoreThree = 2000;
-        scoreThree = -1;
+        scoreThree = 2000;
     }
 
     public Level(File levelFile){

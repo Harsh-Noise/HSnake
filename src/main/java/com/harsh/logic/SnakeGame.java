@@ -161,8 +161,9 @@ public class SnakeGame {
     public void burgerCollect(){
         for (int x = 0; x < entities.size(); x++) {
             if (entities.get(x).getClass() == Bomb.class) {
-                if (rand.nextDouble() < 0.5) {
+                if (rand.nextBoolean()) {
                     entities.remove(x);
+                    x--;
                 }
             }
         }
