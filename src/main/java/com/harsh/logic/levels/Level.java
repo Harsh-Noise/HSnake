@@ -119,7 +119,7 @@ public class Level {
         return(getClass().getClassLoader().getResourceAsStream(musicPath));
     }
 
-    public InputStream getMIS(File file) {
+    public static InputStream getMIS(File file) {
         try{
             return(new FileInputStream(file));
         } catch (FileNotFoundException e) {
@@ -146,7 +146,7 @@ public class Level {
         }
     }
 
-    public boolean verifyOGG(File file) {
+    public static boolean verifyOGG(File file) {
         try (InputStream mis = getMIS(file)) {
             return startsWithOggS(mis);
         } catch (IOException ex) {

@@ -360,6 +360,12 @@ public class LevelEditor extends javax.swing.JPanel {
                 FileUpload.setText("No music file!");
                 return;
             }
+            
+            if(!Level.verifyOGG(FileUploadWindow.getSelectedFile())){
+                rootFrame.playDeath();
+                FileUpload.setText("Invalid or corrupted file!");
+                return;
+            }
 
 
             switch(getSelectedButtonText(buttonGroup1)){
