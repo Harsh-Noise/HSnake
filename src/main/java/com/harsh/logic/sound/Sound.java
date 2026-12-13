@@ -90,6 +90,7 @@ public class Sound {
                     = AudioSystem.getAudioInputStream(decodedFormat, oggStream);
             clip = AudioSystem.getClip();
             clip.open(pcmStream);
+            /*
             clip.addLineListener(new LineListener() {
                 @Override
                 public void update(LineEvent event) {
@@ -98,6 +99,7 @@ public class Sound {
                     }
                 }
             });
+            */
         }
     }
     
