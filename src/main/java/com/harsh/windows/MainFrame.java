@@ -406,29 +406,23 @@ public class MainFrame extends javax.swing.JFrame {
     public void goToMenu() {
         menuPanel1.setScoreText("Last game score: " + totalScore);
         cards.show(RootPanel, "card1");
-        //menuPanel1.requestFocusInWindow();
         playSound(click);
     }
 
     public void goToGallary() {
         cards.show(RootPanel, "card2");
-        //gallaryPanel1.requestFocusInWindow();
         playSound(click);
-        //gallaryPanel1.isActive = true;
         gallaryPanel1.gallaryThreader();
     }
     
     public void goToLevels() {
         cards.show(RootPanel, "card4");
-        //gallaryPanel1.requestFocusInWindow();
         playSound(click);
-        //gallaryPanel1.isActive = true;
     }
 
     public void goToGame() {
         totalScore = 0;
         cards.show(RootPanel, "card3");
-        //gamePanel1.requestFocusInWindow();
         playSound(click);
         // Push the blocking game loop OFF the EDT
         new Thread(this::gameManager).start();
@@ -436,9 +430,7 @@ public class MainFrame extends javax.swing.JFrame {
     
     public void goToEditor() {
         cards.show(RootPanel, "card6");
-        //gallaryPanel1.requestFocusInWindow();
         playSound(click);
-        //gallaryPanel1.isActive = true;
     }
 
     public void showCredits() {
