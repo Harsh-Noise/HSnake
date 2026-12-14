@@ -1,6 +1,3 @@
 *.class
 target/
 .env
-todo.txt
-plan.png
-archivedfiles/
