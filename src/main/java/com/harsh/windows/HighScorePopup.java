@@ -49,9 +49,46 @@ public class HighScorePopup extends javax.swing.JDialog {
         GoldScore.setText(String.valueOf(scores[0]));
         SilverScore.setText(String.valueOf(scores[1]));
         BronzeScore.setText(String.valueOf(scores[2]));
-        
-        
     }
+    
+    public void submissionConfirmer(){
+        System.out.println("Inside confirmer func");
+        try {
+            NewInitials.commitEdit();
+
+            if (confirmer) {
+                System.out.println("Confirmation recieved");
+                switch (place) {
+                    case 1:
+                        level.setNameOne((String) NewInitials.getValue());
+                        break;
+                    case 2:
+                        level.setNameTwo((String) NewInitials.getValue());
+                        break;
+                    case 3:
+                        level.setNameThree((String) NewInitials.getValue());
+                }
+                level.exportLevelFile(null);
+                this.setVisible(false);
+                parent.setInHighScore(false);
+            } else {
+                System.out.println("Asking for confirmation");
+                if ((String) NewInitials.getValue() == null) {
+                    System.out.println("I think it's null");
+                    SubmitButton.setText("Please enter initials");
+                } else {
+                    System.out.println("Confirmning initials");
+                    SubmitButton.setText("Confirm initials [" + (String) NewInitials.getValue() + "]?");
+                    confirmer = true;
+                }
+            }
+        } catch (ParseException ex) {
+            SubmitButton.setText("Invalid text");
+            System.getLogger(HighScorePopup.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -159,12 +196,11 @@ public class HighScorePopup extends javax.swing.JDialog {
                 NewInitialsFocusGained(evt);
             }
         });
-        NewInitials.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                NewInitialsMouseClicked(evt);
+        NewInitials.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                NewInitialsKeyPressed(evt);
             }
         });
-        NewInitials.addActionListener(this::NewInitialsActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -178,48 +214,26 @@ public class HighScorePopup extends javax.swing.JDialog {
 
     private void SubmitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SubmitButtonActionPerformed
         // TODO add your handling code here:
-        if(confirmer){
-            switch(place){
-                case 1:
-                    level.setNameOne((String)NewInitials.getValue());
-                    break;
-                case 2:
-                    level.setNameTwo((String)NewInitials.getValue());
-                    break;
-                case 3:
-                    level.setNameThree((String)NewInitials.getValue());
-            }
-            level.createLevelFile(null);
-            this.setVisible(false);
-            parent.setInHighScore(false);
-        }else{
-            if((String)NewInitials.getValue() == null){
-                SubmitButton.setText("Please enter initials");
-            }else{
-                SubmitButton.setText("Confirm initials [" + (String)NewInitials.getValue() + "]?");
-                confirmer = true;
-            }
-        }
+        submissionConfirmer();
     }//GEN-LAST:event_SubmitButtonActionPerformed
-
-    private void NewInitialsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NewInitialsActionPerformed
-        // TODO add your handling code here:
-        SubmitButton.setText("Submit new Score");
-        confirmer = false;
-    }//GEN-LAST:event_NewInitialsActionPerformed
-
-    private void NewInitialsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NewInitialsMouseClicked
-        // TODO add your handling code here:
-        //if(NewInitials.getText().length() > 3)
-        SubmitButton.setText("Submit new Score");
-        confirmer = false;
-    }//GEN-LAST:event_NewInitialsMouseClicked
 
     private void NewInitialsFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_NewInitialsFocusGained
         // TODO add your handling code here:
+        System.out.println("Focus blanked");
         SubmitButton.setText("Submit new Score");
         confirmer = false;
     }//GEN-LAST:event_NewInitialsFocusGained
+
+    private void NewInitialsKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NewInitialsKeyPressed
+        // TODO add your handling code here:
+        if(evt.getKeyCode() != java.awt.event.KeyEvent.VK_ENTER){
+            System.out.println("Key blanked");
+            SubmitButton.setText("Submit new Score");
+            confirmer = false;
+        }else{
+            submissionConfirmer();
+        }
+    }//GEN-LAST:event_NewInitialsKeyPressed
 
     
 
