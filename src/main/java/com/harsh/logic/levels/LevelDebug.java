@@ -11,17 +11,17 @@ package com.harsh.logic.levels;
 public class LevelDebug extends Level {
     public LevelDebug(){
         super();
-        super.musicPath = "audio/music/debug.ogg";
-        super.length = 4000;
-        super.bpm = 110;
-        super.upb = 1;
-        super.size = 16;
-        super.bombRate = 2;
-        super.carRate = 10000;
-        super.burgerRate = 0.05;
-        super.cherryRate = 0.1;
-        super.liz = false;
-        super.tad = false;
+        musicData = pathToByteArray("audio/music/debug.ogg");
+        length = 4000;
+        bpm = 110;
+        upb = 1;
+        size = 16;
+        bombRate = 2;
+        carRate = 10000;
+        burgerRate = 0.05;
+        cherryRate = 0.1;
+        liz = false;
+        tad = false;
     }
     
     

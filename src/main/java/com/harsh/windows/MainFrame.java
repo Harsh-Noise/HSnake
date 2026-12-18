@@ -64,7 +64,7 @@ public class MainFrame extends javax.swing.JFrame {
      * Creates new form MainFrame
      */
     public MainFrame() {
-        importLevels(false, false);
+        importLevels();
         initComponents();
         
         
@@ -273,22 +273,22 @@ public class MainFrame extends javax.swing.JFrame {
                     } catch (InterruptedException ex) {
                         System.getLogger(MainFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                     }
-                }
+                }   
                 
-                levelBrowserPanel1.addElement(level);
-            }
-            
+                //Save new high score
+                level.exportLevelFile();
+            }            
         }
         if(isBonusEligable() && !isAlreadyBonus()){
             try {
                 playSound(bonus); 
-                importLevels(true, true);
+                addLevel(new LevelBonus(), true);
                 Thread.sleep(2000);
             } catch (InterruptedException ex) {
                 System.getLogger(MainFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
         }
-        levelBrowserPanel1.initLevelList();
+        //levelBrowserPanel1.initLevelList();
         goToMenu();
         introMusic.play();
     }
@@ -315,14 +315,8 @@ public class MainFrame extends javax.swing.JFrame {
         }
     }
     
-    private void importLevels(boolean lightImport, boolean bonus){
-        Level bonuslvl;
-        if (bonus) {
-            bonuslvl = new LevelBonus();
-            bonuslvl.createLevelFile(null);
-        }
-        
-        File[] levelFiles = Level.getLevelFiles();
+    private void importLevels(){
+        File[] levelFiles = Level.importFiles();
         int zeroCounter = 0;
         
         allLevels = new Level[levelFiles.length];
@@ -337,9 +331,15 @@ public class MainFrame extends javax.swing.JFrame {
         
         Level[] defaultLevels = new Level[levelFiles.length - zeroCounter];
         
+        if(defaultLevels.length == 0){
+            Level.initLevelFile();
+            importLevels();
+            return;
+        }
+        
         //sort levels by their defaultedness
-        for (int x = 0; x < levelFiles.length; x++) {
-            for (int y = 0; y < levelFiles.length-1; y++){
+        for (int x = 0; x < allLevels.length; x++) {
+            for (int y = 0; y < allLevels.length-1; y++){
                 if(allLevels[y].getDefault() > allLevels[y+1].getDefault()){
                     Level tempLevel = allLevels[y];
                     allLevels[y] = allLevels[y+1];
@@ -353,16 +353,44 @@ public class MainFrame extends javax.swing.JFrame {
             defaultLevels[x - zeroCounter] = allLevels[x];
         }
         
-        if(!lightImport){
-            currentRun = defaultLevels;
-        }
         //System.out.println("Levels length " + allLevels.length);
+    }
+    
+    public void importFromBrowser(int[] importArray){
+        currentRun = new Level[importArray.length];
+        for(int x = 0; x < importArray.length; x++){
+            currentRun[x] = allLevels[importArray[x]];
+        }
+    }
+    
+    public void addLevel(Level level, boolean isBonus){
+        level.exportLevelFile();
+        Level[] newLevels = new Level[allLevels.length + 1];
+        System.arraycopy(allLevels, 0, newLevels, 1, allLevels.length);
+        newLevels[0] = level;
+        allLevels = newLevels;
+        
+        //innefficient but idc sort by defaultness again, really just for the bonus track
+        for (int x = 0; x < allLevels.length; x++) {
+            for (int y = 0; y < allLevels.length-1; y++){
+                if(allLevels[y].getDefault() > allLevels[y+1].getDefault()){
+                    Level tempLevel = allLevels[y];
+                    allLevels[y] = allLevels[y+1];
+                    allLevels[y+1] = tempLevel;
+                }
+            }
+        }
+        levelBrowserPanel1.refreshLevelList();
+        levelBrowserPanel1.incrimentRuns(isBonus);
     }
     
     private boolean isUnranked(Level level){
         return(level.getNameOne().equals("SNK") &&
+                level.getScoreOne() == (10000) &&
                 level.getNameTwo().equals("TAD") &&
-                level.getNameThree().equals("LIZ")
+                level.getScoreTwo() == (5000) &&
+                level.getNameThree().equals("LIZ") &&
+                level.getScoreThree() == (2000)
                 );
     }
     
@@ -442,16 +470,12 @@ public class MainFrame extends javax.swing.JFrame {
         return totalScore;
     }
 
-    public Level[] getLevels() {
+    public Level[] getAllLevels() {
         return allLevels;
     }
     
     public Level[] getRun() {
         return currentRun;
-    }
-
-    public void setCurrentRun(Level[] currentRun) {
-        this.currentRun = currentRun;
     }
 
     public boolean isInHighScore() {

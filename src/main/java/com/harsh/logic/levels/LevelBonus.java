@@ -12,7 +12,7 @@ public class LevelBonus extends Level {
     public LevelBonus(){
         super();
         title = "Bonus Ducks";
-        musicPath = "audio/music/bonus.ogg";
+        musicData = pathToByteArray("audio/music/bonus.ogg");
         length = 202000;
         isDefault = 1;
         bpm = 160;

@@ -14,7 +14,7 @@ public class LevelTwo extends Level {
     public LevelTwo(){
         super();
         title = "Freeday";
-        musicPath = "audio/music/level2.ogg";
+        musicData = pathToByteArray("audio/music/level2.ogg");
         length = 119257.455;
         isDefault = 3;
         bpm = 163;

@@ -68,7 +68,6 @@ public class HighScorePopup extends javax.swing.JDialog {
                     case 3:
                         level.setNameThree((String) NewInitials.getValue());
                 }
-                level.exportLevelFile(null);
                 this.setVisible(false);
                 parent.setInHighScore(false);
             } else {

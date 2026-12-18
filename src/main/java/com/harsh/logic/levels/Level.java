@@ -40,7 +40,7 @@ public class Level {
     static String levelDirectory = System.getProperty("user.home") + "/.levels";
 
     String title;
-    String musicPath;
+    //String musicPath;
     String nameOne;
     int scoreOne;
     String nameTwo;
@@ -59,6 +59,7 @@ public class Level {
     boolean liz;    //spawns liz at the start
     boolean tad;    //spawns tad
     byte[] musicData;
+    
 
     public Level(){
         nameOne = "SNK";
@@ -70,33 +71,12 @@ public class Level {
     }
 
     public Level(File levelFile){
-        loadLevelFile(levelFile, false);
+        //Called when importing lvls from filesystem
+        loadLevelFile(levelFile);
     }
 
-    public Level(Level copy) {
-        this.title = copy.title;
-        this.musicPath = copy.musicPath;
-        this.nameOne = copy.nameOne;
-        this.scoreOne = copy.scoreOne;
-        this.nameTwo = copy.nameTwo;
-        this.scoreTwo = copy.scoreTwo;
-        this.nameThree = copy.nameThree;
-        this.scoreThree = copy.scoreThree;
-        this.isDefault = copy.isDefault;
-        this.length = copy.length;
-        this.bpm = copy.bpm;
-        this.upb = copy.upb;
-        this.size = copy.size;
-        this.bombRate = copy.bombRate;
-        this.carRate = copy.carRate;
-        this.burgerRate = copy.burgerRate;
-        this.cherryRate = copy.cherryRate;
-        this.liz = copy.liz;
-        this.tad = copy.tad;
-        this.musicData = copy.musicData;
-    }
-
-    public Level(String title, double length, int bpm, int upb, int size, int bombRate, int carRate, double burgerRate, double cherryRate, boolean liz, boolean tad, File musicFile) {
+    public Level(String title, double length, int bpm, int upb, int size, int bombRate, int carRate, double burgerRate, double cherryRate, boolean liz, boolean tad, File oggFile) {
+        //Constructor called by editor
         this();
         this.title = title;
         isDefault = 0;
@@ -110,22 +90,42 @@ public class Level {
         this.cherryRate = cherryRate;
         this.liz = liz;
         this.tad = tad;
-
-        loadLevelFile(musicFile, true);
+        musicData = fileToByteArray(oggFile);
     }
 
-    public InputStream getMIS(){
+    public InputStream getMIS(String musicPath){
         //System.out.println("Music path in MIS == null? " + (musicPath == null));
         return(getClass().getClassLoader().getResourceAsStream(musicPath));
     }
 
-    public static InputStream getMIS(File file) {
+    public static InputStream getMIS(File oggFile) {
         try{
-            return(new FileInputStream(file));
+            return(new FileInputStream(oggFile));
         } catch (FileNotFoundException e) {
-            System.out.println("[???] file not found " + file.getAbsolutePath());
+            System.out.println("[???] file not found " + oggFile.getAbsolutePath());
         }
         return(null);
+    }
+    
+    
+    public byte[] pathToByteArray(String musicPath){
+        try (DataInputStream dis = new DataInputStream(getMIS(musicPath));){
+            byte[] returnArray = dis.readAllBytes();
+            return returnArray;
+        } catch (IOException ex) {
+            System.getLogger(Level.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            return (new byte[0]);
+        }
+    }
+    
+    public byte[] fileToByteArray(File oggFile){
+        try (DataInputStream dis = new DataInputStream(getMIS(oggFile));){
+            byte[] returnArray = dis.readAllBytes();
+            return returnArray;
+        } catch (IOException ex) {
+            System.getLogger(Level.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            return (new byte[0]);
+        }
     }
 
     public AudioInputStream convertByteArrayToAudioStream(byte[] audioData, AudioFormat format) {
@@ -137,8 +137,8 @@ public class Level {
         return new AudioInputStream(bais, format, frameLength);
     }
 
-    public boolean verifyOGG(){
-        try (InputStream mis = getMIS()) {
+    public boolean verifyOGG(String musicPath){
+        try (InputStream mis = getMIS(musicPath)) {
             return startsWithOggS(mis);
         } catch (IOException ex) {
             System.getLogger(Level.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
@@ -168,27 +168,7 @@ public class Level {
         return ok;
     }
 
-    public File createLevelFile(File file){
-        InputStream music;
-
-        if(file == null){
-            if(musicPath == null){  //saving new high score
-                music = new ByteArrayInputStream(musicData);
-            }else{  //creating new default levels
-                if (!verifyOGG()) {
-                    System.out.println("Only Ogg Vorbis files are supported by this audio system. So sorry, I did my best :(");
-                    return (null);
-                }
-                music = getMIS();
-            }
-        }else{  //levels from editor
-            if (!verifyOGG(file)) {
-                System.out.println("Only Ogg Vorbis files are supported by this audio system. So sorry, I did my best :(");
-                return (null);
-            }
-            music = getMIS(file);
-        }
-
+    public void exportLevelFile(){
         File outputDir = new File(levelDirectory);
         if (!outputDir.exists()) {
             outputDir.mkdirs();
@@ -197,7 +177,7 @@ public class Level {
         File output = new File(outputDir, title + ".hlvl");
         if (output.exists()) {
             output.delete();
-            System.out.println("Replacing pre-existing file " + title);
+            System.out.println("Overwriting file " + title);
         }
 
         // The stream "stack", from the outside in:
@@ -209,7 +189,7 @@ public class Level {
         // exception is thrown halfway through. Closing the ZipOutputStream is
         // what writes the zip's directory at the end of the file, so a zip
         // that never gets closed is unreadable.
-        try (InputStream in = music;
+        try (InputStream in = new ByteArrayInputStream(musicData);
              ZipOutputStream zos = new ZipOutputStream(new FileOutputStream(output));
              DataOutputStream dos = new DataOutputStream(zos)) {
 
@@ -252,21 +232,10 @@ public class Level {
             zos.closeEntry();       // finish this entry
         } catch (IOException ex) {
             System.getLogger(Level.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            return (null);
-        }
-
-        if (file == null) {
-            return (null);
-        } else {
-            return (output);
         }
     }
 
-    public final void loadLevelFile(File gameFile, boolean isMusic){
-        if(isMusic){
-            gameFile = createLevelFile(gameFile);
-        }
-        
+    public final void loadLevelFile(File gameFile){
         if (gameFile == null || !gameFile.exists()) {
             System.out.println("[!!!] Settings file not found.");
             return;
@@ -344,25 +313,32 @@ public class Level {
             throw e;
         }
     }
+    
+    public static Level[] getDefaultLevels(){
+        return(new Level[]{new LevelOne(), new LevelTwo(), new LevelThree(), new LevelFour(), new LevelFive()});
+    }
+    
+    public static void initLevelFile(){
+        try {
+            Level[] levels = getDefaultLevels();
+            for (Level level : levels) {
+                level.exportLevelFile();
+            }
+            String content = "This is the levels file for HSnake, storing the campaign and custom levels you've made and downloaded. It can be safely deleted if need be, and is automatically generated at startup.";
+            File output = new File(levelDirectory, "readme.txt");
+            Files.writeString(Paths.get(output.toURI()), content);
+        } catch (IOException ex) {
+            System.getLogger(Level.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
 
-    public static File[] getLevelFiles(){
+    public static File[] importFiles(){
         File folder = new File(levelDirectory);
         File[] folderFiles = folder.listFiles();
         
         if (folderFiles == null) {
-            try {
-                Level[] levels = new Level[]{new LevelOne(), new LevelTwo(), new LevelThree(), new LevelFour(), new LevelFive()};
-                for (Level level : levels) {
-                    level.createLevelFile(null);
-                }
-                String content = "This is the levels file for HSnake, storing the campaign and custom levels you've made. It can be safely deleted if need be, and is automatically generated at startup.";
-                File output = new File(levelDirectory, "readme.txt");
-                Files.writeString(Paths.get(output.toURI()), content);
-                
-                return(getLevelFiles());
-            } catch (IOException ex) {
-                System.getLogger(Level.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            }
+            initLevelFile();
+            return(importFiles());
         }
         
         File[] prunedFiles = new File[folderFiles.length];
@@ -376,16 +352,14 @@ public class Level {
         }
         
         File[] levelFiles = new File[pointer];
-        for(int x = 0; x < pointer; x++){
-            levelFiles[x] = prunedFiles[x];
-        }
-        
-        
+        System.arraycopy(prunedFiles, 0, levelFiles, 0, pointer);
         
         return(levelFiles);
     }
     
-    
+    public LevelPackage toLevelPackage(int position){
+        return new LevelPackage(title, nameOne, scoreOne, nameTwo, scoreTwo, nameThree, scoreThree, length, position);
+    }
 
     public double getLength() {
         return length;
@@ -441,10 +415,6 @@ public class Level {
 
     public boolean isTad() {
         return tad;
-    }
-
-    public String getMusicPath() {
-        return musicPath;
     }
 
     public String getNameOne() {

@@ -14,7 +14,7 @@ public class LevelThree extends Level {
     public LevelThree(){
         super();
         title = "Midweek Monster";
-        musicPath = "audio/music/level3.ogg";
+        musicData = pathToByteArray("audio/music/level3.ogg");
         length = 113151.675;
         isDefault = 4;
         bpm = 195;

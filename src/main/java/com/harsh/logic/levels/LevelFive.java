@@ -14,7 +14,7 @@ public class LevelFive extends Level {
     public LevelFive(){
         super();
         title = "Bumble";
-        musicPath = "audio/music/level5.ogg";
+        musicData = pathToByteArray("audio/music/level5.ogg");
         length = 128703.714;
         isDefault = 6;
         bpm = 179;

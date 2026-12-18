@@ -401,7 +401,7 @@ public class LevelEditor extends javax.swing.JPanel {
                     Tad, 
                     FileUploadWindow.getSelectedFile()
             );
-            browser.addElement(newLevel);
+            rootFrame.addLevel(newLevel, false);
             rootFrame.playClick();
         }catch(Exception e){
             System.out.println("[!!!] Fatal error exporting new level: " + e.toString());

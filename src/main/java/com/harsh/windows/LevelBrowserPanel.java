@@ -32,13 +32,13 @@ import javax.swing.border.EmptyBorder;
  * @author Harsh Noise
  */
 public class LevelBrowserPanel extends javax.swing.JPanel {
-    private MainFrame rootFrame;
+    private static MainFrame rootFrame;
 
     /** Every level, shown in "Available Levels". Dragging from it never changes it. */
-    DefaultListModel<Level> menuModel = new DefaultListModel<>();
+    DefaultListModel<Integer> menuModel = new DefaultListModel<>();
 
     /** The player's chosen play order, shown in "Current Run". Duplicates are allowed. */
-    DefaultListModel<Level> runModel = new DefaultListModel<>();
+    DefaultListModel<Integer> runModel = new DefaultListModel<>();
 
     /**
      * Creates new form LevelBrowserPanel
@@ -76,61 +76,49 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
         rootFrame = null;
     }
 
-    public Level[] getLevels() {
-        return rootFrame.getLevels();
-    }
-
     /** (Re)loads both lists from MainFrame. Safe to call again to refresh. */
     public final void initLevelList() {
         menuModel.removeAllElements();
         runModel.removeAllElements();
+        
+        //allLevels = rootFrame.getAllLevels();
 
-        // Null entries are skipped: a null row can't be dragged, copied or shown
-        // and would crash those actions.
-        for (Level level : rootFrame.getLevels()) {
-            if (level != null) {
-                menuModel.addElement(level);
-            }
+        for(int x = 0; x < rootFrame.getAllLevels().length; x++){
+            menuModel.addElement(x);
         }
-        for (Level level : rootFrame.getRun()) {
-            if (level != null) {
-                runModel.addElement(level);
+        
+        for(int x = 0; x < rootFrame.getAllLevels().length; x++){
+            System.out.println("Checking defaultness of level " + x + " " + rootFrame.getAllLevels()[x].getTitle());
+            if(rootFrame.getAllLevels()[x].getDefault() > 1){
+                System.out.println("Adding");
+                runModel.addElement(x);
             }
         }
     }
-
-    public void addElement(Level newLevel){
-        for(int x = 0; x < menuModel.size(); x++){
-            if(menuModel.get(x).getTitle().equals(newLevel.getTitle())){
-                menuModel.remove(x);
-                System.out.println("Replacing old level from menu");
-                break;
-            }
+    
+    public void refreshLevelList(){
+        menuModel.removeAllElements();
+        
+        for(int x = 0; x < rootFrame.getAllLevels().length; x++){
+            menuModel.addElement(x);
         }
-        for (int x = 0; x < runModel.size(); x++) { //If it is in the run, replace the one in the run
-            if (runModel.get(x).getTitle().equals(newLevel.getTitle())) {
-                runModel.remove(x);
-                System.out.println("Removing old level from run");
-                runModel.addElement(newLevel);
-                break;
-            }
-        }
-        menuModel.add(0, newLevel); //add to menu regardless of one being replaced
     }
-
-    /** Text shown in the info box (LevelData) for a level. Length is stored in milliseconds. */
-    private String loadLevelData(Level level){
-        return(
-                "Title\t- " + level.getTitle() + "\n" +
-                "Length\t- " + ((int)(level.getLength()/1000)/60) + ":" + String.format("%02d", ((int)(level.getLength()/1000.0)%60)) + "\n" +
-                "Top scores\t- " + level.getNameOne() + " | " + level.getScoreOne() + "\n" +
-                "\t- " + level.getNameTwo() + " | " + level.getScoreTwo() + "\n" +
-                "\t- " + level.getNameThree() + " | " + level.getScoreThree() + "\n"
-        );
+    
+    public void incrimentRuns(boolean defaultOnly){
+        for(int x = 0; x < runModel.size(); x++){
+            if(defaultOnly){
+                if(rootFrame.getAllLevels()[runModel.get(x)].getDefault() > 0){
+                    runModel.set(x, runModel.get(x)+1);
+                }
+            }else{
+                runModel.set(x, runModel.get(x) + 1);
+            }
+            
+        }
     }
 
     /** Connects one of the form's lists to its model and gives it the button-style rows. */
-    private void configureLevelList(JList<Level> list, DefaultListModel<Level> model) {
+    private void configureLevelList(JList<Integer> list, DefaultListModel<Integer> model) {
         list.setModel(model);
         list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         list.setCellRenderer(new LevelButtonRenderer());
@@ -153,7 +141,7 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
      */
     private void handleDrop(JList<?> from, int fromIndex, JList<?> to, int toIndex) {
         if (from == LevelOrder && to == LevelOrder) {
-            Level moved = runModel.remove(fromIndex);
+            Integer moved = runModel.remove(fromIndex);
             // Removing the row shifts every row below it up by one, so a drop
             // point below the old position moves up by one as well.
             if (fromIndex < toIndex) {
@@ -164,18 +152,36 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
 
         } else if (from == LevelMenu && to == LevelOrder) {
             // A copy, so run entries never share an object with the catalog.
-            runModel.add(toIndex, new Level(menuModel.get(fromIndex)));
+            runModel.add(toIndex, Integer.valueOf(menuModel.get(fromIndex)));
             LevelOrder.setSelectedIndex(toIndex);
 
         } else if (from == LevelOrder && to == LevelMenu) {
             runModel.remove(fromIndex);
         }
     }
+    
+    /**
+     * Text shown in the info box (LevelData) for a level. Length is stored in
+     * milliseconds.
+     */
+    private String loadLevelData(Level level) {
+        return ("Title\t- " + level.getTitle() + "\n"
+                + "Length\t- " + ((int) (level.getLength() / 1000) / 60) + ":" + String.format("%02d", ((int) (level.getLength() / 1000.0) % 60)) + "\n"
+                + "Top scores\t- " + level.getNameOne() + " | " + level.getScoreOne() + "\n"
+                + "\t- " + level.getNameTwo() + " | " + level.getScoreTwo() + "\n"
+                + "\t- " + level.getNameThree() + " | " + level.getScoreThree() + "\n");
+    }
 
     /** A click (press and release without dragging) shows that level's details. */
     private void showLevelInfo(JList<?> list, int index) {
-        Level level = (Level) list.getModel().getElementAt(index);
-        LevelData.setText(loadLevelData(level));
+        /*
+        if(list.getName().equals("All")){
+            LevelData.setText(loadLevelData(rootFrame.getAllLevels()[index]));
+        }else{
+            LevelData.setText(loadLevelData(rootFrame.getRun()[index]));
+        }
+        */
+        LevelData.setText(loadLevelData(rootFrame.getAllLevels()[(int)list.getModel().getElementAt(index)]));
     }
 
     // =====================================================================
@@ -190,7 +196,7 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
      *   - an orange edge on the row where a drop would land (DROP_INDEX_KEY)
      *   - a red tint on catalog rows while "release to remove" is active (REMOVE_HOVER_KEY)
      */
-    static class LevelButtonRenderer extends JLabel implements ListCellRenderer<Level> {
+    static class LevelButtonRenderer extends JLabel implements ListCellRenderer<Integer> {
         // Created once: this runs for every visible row on every repaint.
         private static final Color SELECTED_BG = new Color(100, 149, 237);
         private static final Color NORMAL_BG = new Color(235, 235, 235);
@@ -221,10 +227,10 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
         }
 
         @Override
-        public Component getListCellRendererComponent(JList<? extends Level> list, Level value,
+        public Component getListCellRendererComponent(JList<? extends Integer> list, Integer value,
                 int index, boolean isSelected, boolean cellHasFocus) {
             // Nulls are filtered out in initLevelList(); this is just a safety net.
-            setText((value == null) ? "Temp" : value.getTitle());
+            setText((value == null) ? "Temp" : rootFrame.getAllLevels()[value].getTitle());
 
             // Orange edge: above the row a drop would land before, or below the
             // last row when the drop would go at the end.
@@ -271,7 +277,7 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
         jPanel5 = new javax.swing.JPanel();
         EditorButton = new javax.swing.JButton();
         filler3 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 32767));
-        jButton1 = new javax.swing.JButton();
+        MenuButton = new javax.swing.JButton();
         filler2 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 32767));
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -291,6 +297,8 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
         jPanel3.setPreferredSize(new java.awt.Dimension(100, 50));
         jPanel3.setLayout(new java.awt.BorderLayout());
 
+        LevelOrder.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        LevelOrder.setName("Run"); // NOI18N
         jScrollPane3.setViewportView(LevelOrder);
 
         jPanel3.add(jScrollPane3, java.awt.BorderLayout.CENTER);
@@ -307,10 +315,10 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
         jPanel1.add(EditorButton);
         jPanel1.add(filler3);
 
-        jButton1.setText("Main Menu");
-        jButton1.setAlignmentX(0.5F);
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel1.add(jButton1);
+        MenuButton.setText("Main Menu");
+        MenuButton.setAlignmentX(0.5F);
+        MenuButton.addActionListener(this::MenuButtonActionPerformed);
+        jPanel1.add(MenuButton);
         jPanel1.add(filler2);
 
         jPanel4.add(jPanel1);
@@ -321,6 +329,7 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
         jPanel2.setLayout(new java.awt.BorderLayout());
 
         LevelMenu.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        LevelMenu.setName("All"); // NOI18N
         jScrollPane1.setViewportView(LevelMenu);
 
         jPanel2.add(jScrollPane1, java.awt.BorderLayout.CENTER);
@@ -340,15 +349,15 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
         add(jScrollPane2, java.awt.BorderLayout.PAGE_END);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void MenuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuButtonActionPerformed
         // TODO add your handling code here:
-        Level[] returnArray = new Level[LevelOrder.getModel().getSize()];
+        int[] returnArray = new int[LevelOrder.getModel().getSize()];
         for (int i = 0; i < LevelOrder.getModel().getSize(); i++) {
             returnArray[i] = LevelOrder.getModel().getElementAt(i);
         }
-        rootFrame.setCurrentRun(returnArray);
+        rootFrame.importFromBrowser(returnArray);
         rootFrame.goToMenu();
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_MenuButtonActionPerformed
 
     private void EditorButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditorButtonActionPerformed
         // TODO add your handling code here:
@@ -359,13 +368,13 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton EditorButton;
     private javax.swing.JTextPane LevelData;
-    private javax.swing.JList<Level> LevelMenu;
-    private javax.swing.JList<Level> LevelOrder;
+    private javax.swing.JList<Integer> LevelMenu;
+    private javax.swing.JList<Integer> LevelOrder;
+    private javax.swing.JButton MenuButton;
     private javax.swing.JLabel Title;
     private javax.swing.Box.Filler filler1;
     private javax.swing.Box.Filler filler2;
     private javax.swing.Box.Filler filler3;
-    private javax.swing.JButton jButton1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

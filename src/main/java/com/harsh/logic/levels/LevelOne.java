@@ -12,7 +12,7 @@ public class LevelOne extends Level {
     public LevelOne(){
         super();
         title = "Monday Morning";
-        musicPath = "audio/music/level1.ogg";
+        musicData = pathToByteArray("audio/music/level1.ogg");
         length = 121833.875;
         isDefault = 2;
         bpm = 129;

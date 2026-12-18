@@ -14,7 +14,7 @@ public class LevelFour extends Level {
     public LevelFour(){
         super();
         title = "Spaghetti Bowl";
-        musicPath = "audio/music/level4.ogg";
+        musicData = pathToByteArray("audio/music/level4.ogg");
         length = 119743.685;
         isDefault = 5;
         bpm = 160;
