@@ -276,7 +276,7 @@ public class MainFrame extends javax.swing.JFrame {
                 }   
                 
                 //Save new high score
-                level.exportLevelFile();
+                level.overwriteLevelFile();
             }            
         }
         if(isBonusEligable() && !isAlreadyBonus()){

@@ -167,6 +167,20 @@ public class Level {
         }
         return ok;
     }
+    
+    public void overwriteLevelFile(){
+        File outputDir = new File(levelDirectory);
+        if (!outputDir.exists()) {
+            outputDir.mkdirs();
+        }
+        
+        File output = new File(outputDir, title + ".hlvl");
+        if (output.exists()) {
+            output.delete();
+        }
+        
+        exportLevelFile();
+    }
 
     public void exportLevelFile(){
         File outputDir = new File(levelDirectory);
@@ -174,11 +188,24 @@ public class Level {
             outputDir.mkdirs();
         }
 
+        //Creating unique file
         File output = new File(outputDir, title + ".hlvl");
         if (output.exists()) {
-            output.delete();
-            System.out.println("Overwriting file " + title);
+            System.out.println("File " + title + " exists!");
+            int x = 0;
+            while (output.exists()) {
+                if(x == 100){
+                    java.util.Random rand = new java.util.Random();
+                    int newName = rand.nextInt();
+                    System.out.println("[???] Too many repeat filenames! Assigning random file name: " + newName);
+                    output = new File(outputDir, newName + ".hlvl");
+                    break;
+                }
+                output = new File(outputDir, title + (x++) + ".hlvl");
+            }
         }
+        
+        
 
         // The stream "stack", from the outside in:
         //   DataOutputStream  turns ints/doubles/strings into bytes
