@@ -15,9 +15,7 @@ High: the game locks up or the computer slows down
 
 3. An uncaught exception in a game tick freezes the level. If fullTurn() throws, the timer stops silently. onLevelEnd() never runs, so the music keeps playing and the next level starts with the old entities still on the board. One way this can happen is getBonus() dividing by zero when a snake's length is -1 (SnakeHead.java:123). Length can go below zero if two hits cut the snake in the same tick, because update() only checks lifespan == 0 (line 92). It's rare, but wrapping the tick in a try/catch would contain this kind of failure.
 
-Medium: lost data and leaks
-
-4. Saving a level can destroy it. createLevelFile deletes the old file before writing the new one (Level.java:200). If anything fails partway through, the level, its music and its high scores are gone. Writing to a temp file and then renaming it would fix this.
+Medium: lost data and leaks\
 
 5. A custom level with the same title as a campaign level overwrites it. The file is named after the title. Naming a custom level "Freeday" replaces the campaign file with a custom one (isDefault=0), so it drops out of the campaign and loses its scores.
 
