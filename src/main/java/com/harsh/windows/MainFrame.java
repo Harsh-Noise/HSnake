@@ -352,8 +352,11 @@ public class MainFrame extends javax.swing.JFrame {
         for (int x = zeroCounter; x < levelFiles.length; x++) {
             defaultLevels[x - zeroCounter] = allLevels[x];
         }
+        currentRun = defaultLevels;
         
-        //System.out.println("Levels length " + allLevels.length);
+        System.out.println("Levels length " + allLevels.length);
+        System.out.println("Run length " + currentRun.length);
+
     }
     
     public void importFromBrowser(int[] importArray){
@@ -512,6 +515,7 @@ public class MainFrame extends javax.swing.JFrame {
         CreditsDialogue.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         CreditsDialogue.setMinimumSize(new java.awt.Dimension(350, 200));
         CreditsDialogue.setModal(true);
+        CreditsDialogue.getContentPane().setLayout(new java.awt.BorderLayout());
 
         CreditsClose.setText("Close");
         CreditsClose.addActionListener(this::CreditsCloseActionPerformed);
@@ -525,6 +529,7 @@ public class MainFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(700, 500));
+        getContentPane().setLayout(new java.awt.BorderLayout());
 
         RootPanel.setLayout(new java.awt.CardLayout());
         RootPanel.add(menuPanel1, "card1");

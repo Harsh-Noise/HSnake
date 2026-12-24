@@ -363,6 +363,7 @@ public class Level {
     }
 
     public static File[] importFiles(){
+        System.out.println("Importing files from " + LEVELDIRECTORY);
         File folder = new File(LEVELDIRECTORY);
         File[] folderFiles = folder.listFiles();
         
