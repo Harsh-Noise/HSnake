@@ -5,6 +5,7 @@
 package com.harsh.windows;
 
 import com.harsh.logic.levels.Level;
+import dev.dirs.ProjectDirectories;
 import java.util.Enumeration;
 import javax.swing.AbstractButton;
 import javax.swing.ButtonGroup;
@@ -22,6 +23,8 @@ public class LevelEditor extends javax.swing.JPanel {
     boolean Tad;
     boolean LizToggle;
     boolean TadToggle;
+    static final ProjectDirectories PLATIND = ProjectDirectories.from("com", "HarshSoft", "HSnake");
+    static final String LEVELDIRECTORY = PLATIND.dataLocalDir;
     
     FileNameExtensionFilter filter = new FileNameExtensionFilter("OGG Vorbis Audio", "ogg");
     /**
@@ -41,6 +44,8 @@ public class LevelEditor extends javax.swing.JPanel {
         
         buttonGroup1.add(TadButton);
         buttonGroup1.add(LizButton);
+        
+        LevelDirLabel.setText("Levels are saved to " + LEVELDIRECTORY);
     }
     
     public String getSelectedButtonText(ButtonGroup buttonGroup) {
@@ -91,6 +96,7 @@ public class LevelEditor extends javax.swing.JPanel {
         TadButton = new javax.swing.JRadioButton();
         jLabel12 = new javax.swing.JLabel();
         SizeSpinner = new javax.swing.JSpinner();
+        LevelDirLabel = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(32767, 0));
         BackButton = new javax.swing.JButton();
@@ -110,7 +116,7 @@ public class LevelEditor extends javax.swing.JPanel {
         jLabel1.setText("Level Title");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridy = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
@@ -122,7 +128,7 @@ public class LevelEditor extends javax.swing.JPanel {
         TitleField.addActionListener(this::TitleFieldActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridy = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.weightx = 1.0;
         jPanel2.add(TitleField, gridBagConstraints);
@@ -131,7 +137,7 @@ public class LevelEditor extends javax.swing.JPanel {
         jLabel2.setText("Music File");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 1;
+        gridBagConstraints.gridy = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         jPanel2.add(jLabel2, gridBagConstraints);
@@ -142,7 +148,7 @@ public class LevelEditor extends javax.swing.JPanel {
         FileUpload.addActionListener(this::FileUploadActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 1;
+        gridBagConstraints.gridy = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         jPanel2.add(FileUpload, gridBagConstraints);
 
@@ -150,7 +156,7 @@ public class LevelEditor extends javax.swing.JPanel {
         jLabel3.setText("Music Length (seconds)");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridy = 3;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         jPanel2.add(jLabel3, gridBagConstraints);
@@ -159,7 +165,7 @@ public class LevelEditor extends javax.swing.JPanel {
         jLabel4.setText("BPM");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridy = 4;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         jPanel2.add(jLabel4, gridBagConstraints);
@@ -169,7 +175,7 @@ public class LevelEditor extends javax.swing.JPanel {
         LengthSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridy = 3;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         jPanel2.add(LengthSpinner, gridBagConstraints);
 
@@ -177,7 +183,7 @@ public class LevelEditor extends javax.swing.JPanel {
         jLabel5.setText("Updates per Beat");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridy = 5;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         jPanel2.add(jLabel5, gridBagConstraints);
@@ -187,7 +193,7 @@ public class LevelEditor extends javax.swing.JPanel {
         BPMSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridy = 4;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         jPanel2.add(BPMSpinner, gridBagConstraints);
 
@@ -196,7 +202,7 @@ public class LevelEditor extends javax.swing.JPanel {
         UPBSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridy = 5;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         jPanel2.add(UPBSpinner, gridBagConstraints);
 
@@ -204,7 +210,7 @@ public class LevelEditor extends javax.swing.JPanel {
         jLabel6.setText("Bomb Rate");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridy = 7;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         jPanel2.add(jLabel6, gridBagConstraints);
@@ -214,7 +220,7 @@ public class LevelEditor extends javax.swing.JPanel {
         BombSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridy = 7;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         jPanel2.add(BombSpinner, gridBagConstraints);
 
@@ -222,7 +228,7 @@ public class LevelEditor extends javax.swing.JPanel {
         jLabel7.setText("Updates per Car");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridy = 8;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         jPanel2.add(jLabel7, gridBagConstraints);
@@ -232,7 +238,7 @@ public class LevelEditor extends javax.swing.JPanel {
         CarSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridy = 8;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         jPanel2.add(CarSpinner, gridBagConstraints);
 
@@ -242,7 +248,7 @@ public class LevelEditor extends javax.swing.JPanel {
         BurgerSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridy = 9;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         jPanel2.add(BurgerSpinner, gridBagConstraints);
 
@@ -250,7 +256,7 @@ public class LevelEditor extends javax.swing.JPanel {
         jLabel8.setText("Burger Rate");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridy = 9;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         jPanel2.add(jLabel8, gridBagConstraints);
@@ -259,7 +265,7 @@ public class LevelEditor extends javax.swing.JPanel {
         jLabel9.setText("Cherry Rate");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 9;
+        gridBagConstraints.gridy = 10;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         jPanel2.add(jLabel9, gridBagConstraints);
@@ -269,7 +275,7 @@ public class LevelEditor extends javax.swing.JPanel {
         CherrySpinner.setPreferredSize(new java.awt.Dimension(150, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 9;
+        gridBagConstraints.gridy = 10;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         jPanel2.add(CherrySpinner, gridBagConstraints);
 
@@ -277,7 +283,7 @@ public class LevelEditor extends javax.swing.JPanel {
         jLabel10.setText("Enemies");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 10;
+        gridBagConstraints.gridy = 11;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         jPanel2.add(jLabel10, gridBagConstraints);
@@ -288,7 +294,7 @@ public class LevelEditor extends javax.swing.JPanel {
         LizButton.addActionListener(this::LizButtonActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 10;
+        gridBagConstraints.gridy = 11;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         jPanel2.add(LizButton, gridBagConstraints);
 
@@ -298,7 +304,7 @@ public class LevelEditor extends javax.swing.JPanel {
         TadButton.addActionListener(this::TadButtonActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 11;
+        gridBagConstraints.gridy = 12;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         jPanel2.add(TadButton, gridBagConstraints);
 
@@ -306,7 +312,7 @@ public class LevelEditor extends javax.swing.JPanel {
         jLabel12.setText("Board Size");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridy = 6;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         jPanel2.add(jLabel12, gridBagConstraints);
@@ -316,9 +322,16 @@ public class LevelEditor extends javax.swing.JPanel {
         SizeSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridy = 6;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         jPanel2.add(SizeSpinner, gridBagConstraints);
+
+        LevelDirLabel.setText("jLabel13");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
+        jPanel2.add(LevelDirLabel, gridBagConstraints);
 
         add(jPanel2, java.awt.BorderLayout.CENTER);
 
@@ -455,6 +468,7 @@ public class LevelEditor extends javax.swing.JPanel {
     private javax.swing.JButton FileUpload;
     private javax.swing.JFileChooser FileUploadWindow;
     private javax.swing.JSpinner LengthSpinner;
+    private javax.swing.JLabel LevelDirLabel;
     private javax.swing.JRadioButton LizButton;
     private javax.swing.JSpinner SizeSpinner;
     private javax.swing.JRadioButton TadButton;

@@ -9,6 +9,12 @@ HSnake is my take on the classic Snake type game, with custom levels, enemies, a
     This project requires Maven to compile. Once installed simply run the command "mvn verify" in the project's root folder (this folder with the readme in it :P). The compiled executable will be exported to target/HSnake.jar. To run, type the command "java -jar HSnake.jar"
     I am currently in the packaging and distribution stage of development. There is an experimental RPM of the project that will compile itself in target/pkg automatically.
 
+- FAQ
+    >Where are my level files saved?
+    Win: C:\Users\<username>\AppData\Local\hsnake
+    Mac: $HOME/Library/Application Support/hsnake
+    Linux: $HOME/.local/share/hsnake
+
 - Common issues
     >java.awt.HeadlessException
     This was a frequent issue on Fedora, which ships a headless version of Java (No GUI, audio, video libraries. Check your installed packages for something like java-25-openjdk-headless.) HSnake is built on Java's Swing GUI toolkit, and requires a full (headfull?) JDK.

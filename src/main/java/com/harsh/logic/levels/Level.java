@@ -22,6 +22,7 @@ import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
+import dev.dirs.ProjectDirectories;
 
 /**
  *
@@ -37,7 +38,9 @@ public class Level {
     private static final String ZIP_ENTRY_NAME = "data.hlvl";
     
     //File path of saved levels
-    static String levelDirectory = System.getProperty("user.home") + "/.levels";
+    static final ProjectDirectories PLATIND = ProjectDirectories.from("com", "HarshSoft", "HSnake");
+    static final String LEVELDIRECTORY = PLATIND.dataLocalDir;
+    //static String levelDirectory = System.getProperty("user.home") + "/.levels";
 
     String title;
     //String musicPath;
@@ -169,7 +172,7 @@ public class Level {
     }
     
     public void overwriteLevelFile(){
-        File outputDir = new File(levelDirectory);
+        File outputDir = new File(LEVELDIRECTORY);
         if (!outputDir.exists()) {
             outputDir.mkdirs();
         }
@@ -183,7 +186,7 @@ public class Level {
     }
 
     public void exportLevelFile(){
-        File outputDir = new File(levelDirectory);
+        File outputDir = new File(LEVELDIRECTORY);
         if (!outputDir.exists()) {
             outputDir.mkdirs();
         }
@@ -352,7 +355,7 @@ public class Level {
                 level.exportLevelFile();
             }
             String content = "This is the levels file for HSnake, storing the campaign and custom levels you've made and downloaded. It can be safely deleted if need be, and is automatically generated at startup.";
-            File output = new File(levelDirectory, "readme.txt");
+            File output = new File(LEVELDIRECTORY, "readme.txt");
             Files.writeString(Paths.get(output.toURI()), content);
         } catch (IOException ex) {
             System.getLogger(Level.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
@@ -360,7 +363,7 @@ public class Level {
     }
 
     public static File[] importFiles(){
-        File folder = new File(levelDirectory);
+        File folder = new File(LEVELDIRECTORY);
         File[] folderFiles = folder.listFiles();
         
         if (folderFiles == null) {

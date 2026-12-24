@@ -274,7 +274,6 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
         LevelOrder = new javax.swing.JList<>();
         jPanel1 = new javax.swing.JPanel();
         filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 32767));
-        jPanel5 = new javax.swing.JPanel();
         EditorButton = new javax.swing.JButton();
         filler3 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 32767));
         MenuButton = new javax.swing.JButton();
@@ -307,7 +306,6 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
 
         jPanel1.setLayout(new javax.swing.BoxLayout(jPanel1, javax.swing.BoxLayout.PAGE_AXIS));
         jPanel1.add(filler1);
-        jPanel1.add(jPanel5);
 
         EditorButton.setText("Level Creator");
         EditorButton.setAlignmentX(0.5F);
@@ -379,7 +377,6 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
