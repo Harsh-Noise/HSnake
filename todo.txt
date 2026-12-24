@@ -15,10 +15,6 @@ High: the game locks up or the computer slows down
 
 3. An uncaught exception in a game tick freezes the level. If fullTurn() throws, the timer stops silently. onLevelEnd() never runs, so the music keeps playing and the next level starts with the old entities still on the board. One way this can happen is getBonus() dividing by zero when a snake's length is -1 (SnakeHead.java:123). Length can go below zero if two hits cut the snake in the same tick, because update() only checks lifespan == 0 (line 92). It's rare, but wrapping the tick in a try/catch would contain this kind of failure.
 
-Medium: lost data and leaks\
-
-5. A custom level with the same title as a campaign level overwrites it. The file is named after the title. Naming a custom level "Freeday" replaces the campaign file with a custom one (isDefault=0), so it drops out of the campaign and loses its scores.
-
 Low: gameplay and edge cases
 
 9. The snake always starts by moving up. MainFrame.direction starts at 0 (up) and is never reset. On the first tick it overrides player.setDirection(3) (SnakeGame.java:142). Later levels start in whatever direction you were holding at the end of the last one.
