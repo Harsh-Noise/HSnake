@@ -89,7 +89,7 @@ public class SnakeHead extends Entity{
     public int update(){
         //SnakeBody temp = newNext();
         //move();
-        if (lifespan == 0) {
+        if (lifespan <= 0) {
             return 2;
         }
         return 1;
@@ -120,6 +120,9 @@ public class SnakeHead extends Entity{
     }
     
     public int getBonus(){
+        if(lifespan > 0){
+            lifespan = 0;   //patch for issue 3 of todo
+        }
         return((100*lifespan)/(lifespan+1));
     }
 
