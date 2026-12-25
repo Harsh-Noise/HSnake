@@ -170,114 +170,119 @@ public class MainFrame extends javax.swing.JFrame {
         introMusic.stop();
         
         for(Level level : currentRun){
-            gamePanel1.getGraphicsPanel().setSquareSize(level.getSize());
-            gamePanel1.getGraphicsPanel().setScale();
-            game.setCurrentLevel(level);
-            game.initialize();
-            byte[] musicData = game.getCurrentLevel().getMusicData();
-            levelMusic = new Sound(musicData);
-            levelMusic.play();
-            
-            long delay = game.getCurrentLevel().getDelay();
-            
-            //Single reusable scheduler
-            scheduler = Executors.newSingleThreadScheduledExecutor();
-            ScheduledFuture thisFuture = scheduler.scheduleAtFixedRate(() -> {
-                //System.out.println("Checking gameover status" + game.isOver());
-                if (game.isOver()) {
-                    //System.out.println("Gameover detected!");
-                    scheduler.shutdown();
-                    onLevelEnd();
-                    return;
-                }
-                // Game logic on scheduler thread (safe — no Swing calls here)
-                game.setDirection(direction);
-                game.fullTurn();
+            try{
+                gamePanel1.getGraphicsPanel().setSquareSize(level.getSize());
+                gamePanel1.getGraphicsPanel().setScale();
+                game.setCurrentLevel(level);
+                game.initialize();
+                byte[] musicData = game.getCurrentLevel().getMusicData();
+                levelMusic = new Sound(musicData);
+                levelMusic.play();
 
-                // Snapshot values before hopping to EDT
-                int pts = game.getPoints();
-                int prog = game.getProgress();
-                //System.out.println(prog);
-                Sprite[] sprites = game.getSprites();
-                
-                // All rendering/UI updates on EDT
-                SwingUtilities.invokeLater(() -> {
-                    gamePanel1.setPoints(pts);
-                    gamePanel1.setBar(prog);
-                    gamePanel1.setSprites(sprites);
-                    gamePanel1.getGraphicsPanel().repaint();
-                });
-                //System.out.println("Looping gameplay");
-                
-            }, 0, delay, TimeUnit.MILLISECONDS);
-            
-            while (!thisFuture.isDone()) {
-                try {
-                    //System.out.println("Future not done");
-                    Thread.sleep(100);
-                } catch (InterruptedException ex) {
-                    System.getLogger(MainFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-                }
-            }
-            //System.out.println("Future done!!!!!!!!!!!!!!!!");
-            //System.out.println("Breaking out of gameplay loop");
-            
-            //if there's a new high score
-            if (game.getPoints() > level.getScoreThree()) {
-                inHighScore = true;
-                SwingUtilities.invokeLater(() -> {
-                    HighScorePopup popup = new HighScorePopup();
-                    try {
-                        if (game.getPoints() > level.getScoreTwo()) {
-                            if (game.getPoints() > level.getScoreOne()) {
+                long delay = game.getCurrentLevel().getDelay();
 
-                                //gold
-                                level.setScoreThree(level.getScoreTwo());
-                                level.setNameThree(level.getNameTwo());
-
-                                level.setScoreTwo(level.getScoreOne());
-                                level.setNameTwo(level.getNameOne());
-
-                                level.setScoreOne(game.getPoints());
-                                level.setNameOne("NEW");
-                                popup = new HighScorePopup(this, true, level, 1);
-                                popup.setVisible(true);
-                            } else {
-
-                                //silver
-                                level.setScoreThree(level.getScoreTwo());
-                                level.setNameThree(level.getNameTwo());
-
-                                level.setScoreTwo(game.getPoints());
-                                level.setNameTwo("NEW");
-                                popup = new HighScorePopup(this, true, level, 2);
-                                popup.setVisible(true);
-                            }
-                        } else {
-
-                            //bronze
-                            level.setScoreThree(game.getPoints());
-                            level.setNameThree("NEW");
-                            popup = new HighScorePopup(this, true, level, 3);
-                            popup.setVisible(true);
-                        }
-
-                    } catch (ParseException e) {
-                        System.out.println("[!!!] Parse Exception caught while trying to display leaderboard");
+                //Single reusable scheduler
+                scheduler = Executors.newSingleThreadScheduledExecutor();
+                ScheduledFuture thisFuture = scheduler.scheduleAtFixedRate(() -> {
+                    //System.out.println("Checking gameover status" + game.isOver());
+                    if (game.isOver()) {
+                        //System.out.println("Gameover detected!");
+                        scheduler.shutdown();
+                        onLevelEnd();
+                        return;
                     }
-                    
-                });                
-                while(inHighScore){
+                    // Game logic on scheduler thread (safe — no Swing calls here)
+                    game.setDirection(direction);
+                    game.fullTurn();
+
+                    // Snapshot values before hopping to EDT
+                    int pts = game.getPoints();
+                    int prog = game.getProgress();
+                    //System.out.println(prog);
+                    Sprite[] sprites = game.getSprites();
+
+                    // All rendering/UI updates on EDT
+                    SwingUtilities.invokeLater(() -> {
+                        gamePanel1.setPoints(pts);
+                        gamePanel1.setBar(prog);
+                        gamePanel1.setSprites(sprites);
+                        gamePanel1.getGraphicsPanel().repaint();
+                    });
+                    //System.out.println("Looping gameplay");
+
+                }, 0, delay, TimeUnit.MILLISECONDS);
+
+                while (!thisFuture.isDone()) {
                     try {
+                        //System.out.println("Future not done");
                         Thread.sleep(100);
                     } catch (InterruptedException ex) {
                         System.getLogger(MainFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                     }
-                }   
-                
-                //Save new high score
-                level.overwriteLevelFile();
-            }            
+                }
+                //System.out.println("Future done!!!!!!!!!!!!!!!!");
+                //System.out.println("Breaking out of gameplay loop");
+
+                //if there's a new high score
+                if (game.getPoints() > level.getScoreThree()) {
+                    inHighScore = true;
+                    SwingUtilities.invokeLater(() -> {
+                        HighScorePopup popup;
+                        try {
+                            if (game.getPoints() > level.getScoreTwo()) {
+                                if (game.getPoints() > level.getScoreOne()) {
+
+                                    //gold
+                                    level.setScoreThree(level.getScoreTwo());
+                                    level.setNameThree(level.getNameTwo());
+
+                                    level.setScoreTwo(level.getScoreOne());
+                                    level.setNameTwo(level.getNameOne());
+
+                                    level.setScoreOne(game.getPoints());
+                                    level.setNameOne("NEW");
+                                    popup = new HighScorePopup(this, true, level, 1);
+                                    popup.setVisible(true);
+                                } else {
+
+                                    //silver
+                                    level.setScoreThree(level.getScoreTwo());
+                                    level.setNameThree(level.getNameTwo());
+
+                                    level.setScoreTwo(game.getPoints());
+                                    level.setNameTwo("NEW");
+                                    popup = new HighScorePopup(this, true, level, 2);
+                                    popup.setVisible(true);
+                                }
+                            } else {
+
+                                //bronze
+                                level.setScoreThree(game.getPoints());
+                                level.setNameThree("NEW");
+                                popup = new HighScorePopup(this, true, level, 3);
+                                popup.setVisible(true);
+                            }
+
+                        } catch (ParseException e) {
+                            System.out.println("[!!!] Parse Exception caught while trying to display leaderboard");
+                        }
+                    });                
+                    while(inHighScore){
+                        try {
+                            Thread.sleep(100);
+                        } catch (InterruptedException ex) {
+                            System.getLogger(MainFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                        }
+                    }   
+
+                    //Save new high score
+                    level.overwriteLevelFile();
+                }      
+            }catch (Exception e){
+                System.out.println("[!!!] Fatal error occured in main frame gameplay loop! Send the following info to Harsh:");
+                System.out.println(e);
+                e.printStackTrace();
+            }
         }
         if(isBonusEligable() && !isAlreadyBonus()){
             try {
