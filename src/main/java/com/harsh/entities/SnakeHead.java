@@ -22,7 +22,7 @@ public class SnakeHead extends Entity{
         super(x, y, rand);
         img = newImgs[0];
         direction = 0;
-        lifespan = 1;
+        lifespan = 2;
         killable = true;
     }
     
@@ -77,22 +77,27 @@ public class SnakeHead extends Entity{
     }
     
     public void shrinkBy(int value){
-        if(next == null){
-            lifespan -= value;
-            return;
+        if(next != null){
+            next.shrinkBy(value);
         }
         lifespan -= value;
-        next.shrinkBy(value);
+        
+        if (lifespan <= 0) {
+            toDelete = true;
+        }
     }
     
     @Override
     public int update(){
-        //SnakeBody temp = newNext();
-        //move();
-        if (lifespan <= 0) {
-            return 2;
+        
+        switch(Integer.compare(lifespan, 1)){
+            case 1:     //Lifespan greater than one
+                return 1;
+            case -1:    //Lifespan less than one
+                System.out.println("[???] Lifespan less than one, imposible state reached! " + lifespan);
+            default:     //Lifespan equals one
+                return 2;
         }
-        return 1;
     }
     
     @Override
@@ -120,10 +125,12 @@ public class SnakeHead extends Entity{
     }
     
     public int getBonus(){
-        if(lifespan < 0){
-            lifespan = 0;   //patch for issue 3 of todo
+        
+        if(lifespan == 0){
+            return(0);   //patch for issue 3 of todo
         }
-        return((100*lifespan)/(lifespan+1));
+        
+        return((100*(lifespan-1))/(lifespan));
     }
 
     public SnakeBody getNext() {

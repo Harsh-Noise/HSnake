@@ -49,7 +49,7 @@ public class SnakeBody extends SnakeHead{
             return(0);
         }
         if(ent.isLethal()){
-            toDelete = true;
+            //toDelete = true;
             return (3);
         }
         return(0);

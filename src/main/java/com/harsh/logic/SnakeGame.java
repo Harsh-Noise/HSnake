@@ -101,6 +101,9 @@ public class SnakeGame {
                     }
                     break;
                 case 3: //shorten snake
+                    if(((SnakeBody)collisions[x]).isToDelete()){    //patch for double-delete, causing snakehead lifespan to be negative
+                        break;
+                    }
                     ((SnakeBody)collisions[x]).getParent().shrinkBy(collisions[x].getLifespan());
                     break;
                 case 4: //rivalCherry
@@ -348,7 +351,7 @@ public class SnakeGame {
                 }
                 case 1:{     //Snakehead move
                     SnakeHead tempHead = (SnakeHead) entities.get(x);
-                    SnakeBody temp = new SnakeBody(tempHead.getxCoord(), tempHead.getyCoord(), tempHead.getDirection(), tempHead.getLifespan(), tempHead.getNext(), tempHead, rand, new BufferedImage[]{snakehead, snakebody, snaketail, snakeL, snakeR});
+                    SnakeBody temp = new SnakeBody(tempHead.getxCoord(), tempHead.getyCoord(), tempHead.getDirection(), tempHead.getLifespan()-1, tempHead.getNext(), tempHead, rand, new BufferedImage[]{snakehead, snakebody, snaketail, snakeL, snakeR});
                     tempHead.move();
                     tempHead.setNext(temp);
                     entities.add(x+1, temp);
@@ -379,7 +382,7 @@ public class SnakeGame {
                 }
                 case 5:{    //tad move
                     SnakeHead tempHead = (SnakeHead) entities.get(x);
-                    TadBody temp = new TadBody(tempHead.getxCoord(), tempHead.getyCoord(), tempHead.getDirection(), tempHead.getLifespan(), tempHead.getNext(), tempHead, rand, new BufferedImage[]{snakehead, snakebody, tadtail, snakeL, snakeR});
+                    TadBody temp = new TadBody(tempHead.getxCoord(), tempHead.getyCoord(), tempHead.getDirection(), tempHead.getLifespan()-1, tempHead.getNext(), tempHead, rand, new BufferedImage[]{snakehead, snakebody, tadtail, snakeL, snakeR});
                     tempHead.move();
                     tempHead.setNext(temp);
                     entities.add(x+1, temp);
