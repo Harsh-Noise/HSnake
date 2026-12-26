@@ -387,10 +387,6 @@ public class Level {
         
         return(levelFiles);
     }
-    
-    public LevelPackage toLevelPackage(int position){
-        return new LevelPackage(title, nameOne, scoreOne, nameTwo, scoreTwo, nameThree, scoreThree, length, position);
-    }
 
     public double getLength() {
         return length;
