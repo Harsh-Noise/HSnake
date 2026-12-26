@@ -354,7 +354,7 @@ public class Level {
             for (Level level : levels) {
                 level.exportLevelFile();
             }
-            String content = "This is the levels file for HSnake, storing the campaign and custom levels you've made and downloaded. It can be safely deleted if need be, and is automatically generated at startup.";
+            String content = "This is the levels file for HSnake, storing the campaign and custom levels you've made and downloaded. It can be safely deleted if you desire, and is automatically generated at launch if it does not already exist.";
             File output = new File(LEVELDIRECTORY, "readme.txt");
             Files.writeString(Paths.get(output.toURI()), content);
         } catch (IOException ex) {
