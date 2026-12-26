@@ -120,7 +120,7 @@ public class SnakeHead extends Entity{
     }
     
     public int getBonus(){
-        if(lifespan > 0){
+        if(lifespan < 0){
             lifespan = 0;   //patch for issue 3 of todo
         }
         return((100*lifespan)/(lifespan+1));
