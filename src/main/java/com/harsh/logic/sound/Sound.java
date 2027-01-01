@@ -40,7 +40,7 @@ public class Sound {
         }
     }
     
-    public Sound(File audioFile){
+    public Sound(File audioFile){   //Is never called afaik
         looping = running = false;
         try {
             loadAndDecode(AudioSystem.getAudioInputStream(audioFile));
@@ -56,7 +56,12 @@ public class Sound {
      */
     public Sound(byte[] audioData){
         //System.out.print(HexFormat.of().formatHex(audioData));
-        
+        if(audioData == null){
+            throw(new NullPointerException());
+        }
+        if(!verifyOgg(audioData)){
+            throw(new IllegalArgumentException());
+        }
         looping = running = false;
         try {
             // ByteArrayInputStream supports mark()/reset() out of the box,
@@ -101,6 +106,10 @@ public class Sound {
             });
             */
         }
+    }
+    
+    public static boolean verifyOgg(byte[] musicData){
+        return(musicData[0] == 'O' && musicData[1] == 'g' && musicData[2] == 'g' && musicData[3] == 'S');
     }
     
     public void close(){

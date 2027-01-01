@@ -2,8 +2,6 @@
 2) Finish automated packaging for debian, windows, and mac
 3) Null check for levels on import from filesystem (Null in allLevels would crash)
 4) Investigate lag issues that build up over time (no way I added a memory leak to java smh)
-browser not correctly displaying currentrun high scores
-high scores saved to file despite code deletion?
 
 High: the game locks up or the computer slows down
 

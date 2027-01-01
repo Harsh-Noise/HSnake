@@ -50,7 +50,7 @@ public class MainFrame extends javax.swing.JFrame {
     public volatile int direction;
     private ScheduledExecutorService scheduler;
     
-    static Sound introMusic = new Sound("audio/music/intro.ogg");   //Switch to SourceDataLine at some point, or TinySound
+    static Sound introMusic = new Sound("audio/music/intro.ogg");
     static Sound levelMusic;
     
     Level[] allLevels = {};
