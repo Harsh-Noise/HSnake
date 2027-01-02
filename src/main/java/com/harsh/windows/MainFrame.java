@@ -337,7 +337,6 @@ public class MainFrame extends javax.swing.JFrame {
                 if(newLevel.getDefault() < 2){ //counts number of non default levels
                     zeroCounter++;
                 }
-                //System.out.println("Audiodata length MainFrame.java/importLevels " + allLevels[x].getMusicData().length);
             }catch(Exception e){
                 System.out.println("Could not import level from file " + file.getName());
                 e.printStackTrace();

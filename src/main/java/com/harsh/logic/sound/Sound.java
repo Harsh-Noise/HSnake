@@ -57,9 +57,11 @@ public class Sound {
     public Sound(byte[] audioData){
         //System.out.print(HexFormat.of().formatHex(audioData));
         if(audioData == null){
+            System.out.println("[!!!] Audio data is null @ Sound.java");
             throw(new NullPointerException());
         }
         if(!verifyOgg(audioData)){
+            System.out.println("[!!!] Could not verify OGG @ Sound.java");
             throw(new IllegalArgumentException());
         }
         looping = running = false;
