@@ -327,7 +327,7 @@ public class MainFrame extends javax.swing.JFrame {
         int zeroCounter = 0;
         
         //allLevels = new Level[levelFiles.length];
-        ArrayList importedLevels = new ArrayList<Level>();
+        ArrayList<Level> importedLevels = new ArrayList<Level>();
         
         for(File file : levelFiles){
             try{
@@ -342,7 +342,7 @@ public class MainFrame extends javax.swing.JFrame {
             }
         }
         
-        allLevels = (Level[]) importedLevels.toArray();
+        allLevels = (Level[]) importedLevels.toArray(new Level[0]);
         
         Level[] defaultLevels = new Level[levelFiles.length - zeroCounter];
         
