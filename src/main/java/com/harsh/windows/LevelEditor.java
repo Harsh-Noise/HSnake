@@ -25,6 +25,8 @@ public class LevelEditor extends javax.swing.JPanel {
     boolean TadToggle;
     static final ProjectDirectories PLATIND = ProjectDirectories.from("com", "HarshSoft", "HSnake");
     static final String LEVELDIRECTORY = PLATIND.dataLocalDir;
+    private final String CHARBLACKLIST = "<>:\"/\\|?*";     //Windows be straight goofy
+    private final String[] TITLEBLACKLIST = new String[]{"CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3","COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"};    //I guess NUL is a cool level name but idk about the rest of these. If you get dinged for this DM me
     
     FileNameExtensionFilter filter = new FileNameExtensionFilter("OGG Vorbis Audio", "ogg");
     /**
@@ -124,7 +126,7 @@ public class LevelEditor extends javax.swing.JPanel {
 
         TitleField.setText("My Level");
         TitleField.setMinimumSize(new java.awt.Dimension(150, 30));
-        TitleField.setPreferredSize(new java.awt.Dimension(150, 30));
+        TitleField.setPreferredSize(new java.awt.Dimension(175, 30));
         TitleField.addActionListener(this::TitleFieldActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
@@ -144,7 +146,7 @@ public class LevelEditor extends javax.swing.JPanel {
 
         FileUpload.setText("Upload");
         FileUpload.setMinimumSize(new java.awt.Dimension(150, 30));
-        FileUpload.setPreferredSize(new java.awt.Dimension(150, 30));
+        FileUpload.setPreferredSize(new java.awt.Dimension(175, 30));
         FileUpload.addActionListener(this::FileUploadActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
@@ -172,7 +174,7 @@ public class LevelEditor extends javax.swing.JPanel {
 
         LengthSpinner.setModel(new javax.swing.SpinnerNumberModel());
         LengthSpinner.setMinimumSize(new java.awt.Dimension(150, 30));
-        LengthSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
+        LengthSpinner.setPreferredSize(new java.awt.Dimension(175, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
@@ -190,7 +192,7 @@ public class LevelEditor extends javax.swing.JPanel {
 
         BPMSpinner.setModel(new javax.swing.SpinnerNumberModel(30, 30, null, 1));
         BPMSpinner.setMinimumSize(new java.awt.Dimension(150, 30));
-        BPMSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
+        BPMSpinner.setPreferredSize(new java.awt.Dimension(175, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
@@ -199,7 +201,7 @@ public class LevelEditor extends javax.swing.JPanel {
 
         UPBSpinner.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
         UPBSpinner.setMinimumSize(new java.awt.Dimension(150, 30));
-        UPBSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
+        UPBSpinner.setPreferredSize(new java.awt.Dimension(175, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 5;
@@ -217,7 +219,7 @@ public class LevelEditor extends javax.swing.JPanel {
 
         BombSpinner.setModel(new javax.swing.SpinnerNumberModel(2, null, null, 1));
         BombSpinner.setMinimumSize(new java.awt.Dimension(150, 30));
-        BombSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
+        BombSpinner.setPreferredSize(new java.awt.Dimension(175, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 7;
@@ -235,7 +237,7 @@ public class LevelEditor extends javax.swing.JPanel {
 
         CarSpinner.setModel(new javax.swing.SpinnerNumberModel(0, 0, null, 1));
         CarSpinner.setMinimumSize(new java.awt.Dimension(150, 30));
-        CarSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
+        CarSpinner.setPreferredSize(new java.awt.Dimension(175, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 8;
@@ -245,7 +247,7 @@ public class LevelEditor extends javax.swing.JPanel {
         BurgerSpinner.setModel(new javax.swing.SpinnerNumberModel(0.05d, 0.0d, null, 0.01d));
         BurgerSpinner.setToolTipText("");
         BurgerSpinner.setMinimumSize(new java.awt.Dimension(150, 30));
-        BurgerSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
+        BurgerSpinner.setPreferredSize(new java.awt.Dimension(175, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 9;
@@ -272,7 +274,7 @@ public class LevelEditor extends javax.swing.JPanel {
 
         CherrySpinner.setModel(new javax.swing.SpinnerNumberModel(0.1d, 0.0d, null, 0.01d));
         CherrySpinner.setMinimumSize(new java.awt.Dimension(150, 30));
-        CherrySpinner.setPreferredSize(new java.awt.Dimension(150, 30));
+        CherrySpinner.setPreferredSize(new java.awt.Dimension(175, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 10;
@@ -319,7 +321,7 @@ public class LevelEditor extends javax.swing.JPanel {
 
         SizeSpinner.setModel(new javax.swing.SpinnerNumberModel(16, 8, null, 1));
         SizeSpinner.setMinimumSize(new java.awt.Dimension(150, 30));
-        SizeSpinner.setPreferredSize(new java.awt.Dimension(150, 30));
+        SizeSpinner.setPreferredSize(new java.awt.Dimension(175, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 6;
@@ -379,7 +381,32 @@ public class LevelEditor extends javax.swing.JPanel {
                 FileUpload.setText("Invalid or corrupted file!");
                 return;
             }
+            
+            
+            String title = TitleField.getText();
+            for(char x : title.toCharArray()){
+                for(char y : CHARBLACKLIST.toCharArray()){
+                    if(x == y){
+                        rootFrame.playDeath();
+                        FileUpload.setText("Invalid title character [" + CHARBLACKLIST.charAt(y) + "]");
+                        return;
+                    }
+                }
+            }
 
+            if(title.endsWith(" ") || title.endsWith(".")){
+                rootFrame.playDeath();
+                FileUpload.setText("Invalid title");
+                return;
+            }
+            
+            for(String e : TITLEBLACKLIST){
+                if(title.compareTo(e) == 0){
+                    rootFrame.playDeath();
+                    FileUpload.setText("Invalid title");
+                    return;
+                }
+            }
 
             switch(getSelectedButtonText(buttonGroup1)){
                 case "Liz":

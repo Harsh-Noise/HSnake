@@ -57,7 +57,7 @@
               <Dimension value="[150, 30]"/>
             </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[150, 30]"/>
+              <Dimension value="[175, 30]"/>
             </Property>
           </Properties>
           <Events>
@@ -87,7 +87,7 @@
               <Dimension value="[150, 30]"/>
             </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[150, 30]"/>
+              <Dimension value="[175, 30]"/>
             </Property>
           </Properties>
           <Events>
@@ -130,7 +130,7 @@
               <Dimension value="[150, 30]"/>
             </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[150, 30]"/>
+              <Dimension value="[175, 30]"/>
             </Property>
           </Properties>
           <Constraints>
@@ -159,7 +159,7 @@
               <Dimension value="[150, 30]"/>
             </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[150, 30]"/>
+              <Dimension value="[175, 30]"/>
             </Property>
           </Properties>
           <Constraints>
@@ -177,7 +177,7 @@
               <Dimension value="[150, 30]"/>
             </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[150, 30]"/>
+              <Dimension value="[175, 30]"/>
             </Property>
           </Properties>
           <Constraints>
@@ -206,7 +206,7 @@
               <Dimension value="[150, 30]"/>
             </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[150, 30]"/>
+              <Dimension value="[175, 30]"/>
             </Property>
           </Properties>
           <Constraints>
@@ -235,7 +235,7 @@
               <Dimension value="[150, 30]"/>
             </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[150, 30]"/>
+              <Dimension value="[175, 30]"/>
             </Property>
           </Properties>
           <Constraints>
@@ -254,7 +254,7 @@
               <Dimension value="[150, 30]"/>
             </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[150, 30]"/>
+              <Dimension value="[175, 30]"/>
             </Property>
           </Properties>
           <Constraints>
@@ -294,7 +294,7 @@
               <Dimension value="[150, 30]"/>
             </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[150, 30]"/>
+              <Dimension value="[175, 30]"/>
             </Property>
           </Properties>
           <Constraints>
@@ -372,7 +372,7 @@
               <Dimension value="[150, 30]"/>
             </Property>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[150, 30]"/>
+              <Dimension value="[175, 30]"/>
             </Property>
           </Properties>
           <Constraints>
