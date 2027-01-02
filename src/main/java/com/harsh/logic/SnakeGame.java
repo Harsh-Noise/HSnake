@@ -120,9 +120,6 @@ public class SnakeGame {
                     points -= 50;
                     burgerCollect();
                     break;
-                case 7: //Liz shrink
-                    ((LizBody)collisions[x]).getParent().shrinkBy(collisions[x].getLifespan());
-                    break;
             }
         }
         
