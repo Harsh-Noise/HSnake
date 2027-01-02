@@ -1,3 +1,97 @@
+HSnake TODO - sorted by severity (updated 2027-01-01)
+
+=== HIGH: blocks release or stops the game from starting ===
+
 1) Remove nonfree audio (please don't sue me I don't have any money)
-2) Finish automated packaging for debian, windows, and mac
-3) Investigate lag issues that build up over time (no way I added a memory leak to java smh)
+
+2) One corrupt .hlvl file stops the game from launching.
+   MainFrame.importLevels() sizes defaultLevels from levelFiles.length (MainFrame.java:354),
+   but a file that fails to load is skipped and never reaches allLevels. So the copy loop at
+   :374 reads one slot past the end of allLevels -> ArrayIndexOutOfBoundsException in the
+   MainFrame constructor -> no window. Fix: count from allLevels.length (or importedLevels.size())
+   instead of levelFiles.length in both places.
+
+=== MEDIUM: lost data, stuck or glitched games, performance ===
+
+3) Saving a high score can delete a different level with the same title.
+   The editor now saves a second "Freeday" as Freeday0.hlvl, but overwriteLevelFile()
+   (Level.java:176) always deletes and rewrites <title>.hlvl. A high score on the custom
+   "Freeday" deletes the campaign's Freeday.hlvl and writes itself there. The campaign level is
+   gone for good, since defaults only regenerate when none are left. Fix: have each Level
+   remember the File it was loaded from or saved to, and overwrite that file.
+
+4) An exception inside a game tick still isn't caught.
+   The new try/catch in gameManager() doesn't reach the scheduled task (MainFrame.java:188).
+   If fullTurn() throws, the future just finishes: onLevelEnd() never runs, the music keeps
+   playing and is never closed, and the next level starts with the old entities still there.
+   The known trigger (getBonus div/0) is fixed, so this is less likely now, but a try/catch in
+   the lambda that calls onLevelEnd() would contain anything else.
+
+5) A level whose music fails to load leaves its entities behind.
+   game.initialize() (MainFrame.java:179) runs before new Sound(...) (:181). If the Sound throws,
+   the catch skips the level without game.endGame(), so the next level starts with a second
+   "ghost" snake and the old cherry on the board. Fix: create the Sound before initialize(),
+   or call endGame() in the catch.
+
+6) Investigate lag issues that build up over time (no way I added a memory leak to java smh)
+   Places worth looking at first:
+   - Sprite.rotate() makes a new BufferedImage for every entity on every tick.
+   - High-score popups are hidden with setVisible(false) but never dispose()d.
+   - Each gallery visit starts a new Timer, thread and scheduler.
+
+7) Level saves still aren't crash-safe.
+   overwriteLevelFile() deletes the file before writing the new one. A crash or IO error
+   mid-write loses the level, its music and its scores. The null-initials trigger is fixed.
+   Fix: write to <name>.tmp, then Files.move(..., ATOMIC_MOVE, REPLACE_EXISTING).
+
+8) Some Swing UI is still changed from the game thread.
+   The popup now runs on the EDT, but these don't yet: goToMenu() (MainFrame.java:299), and
+   addLevel() -> refreshLevelList()/incrimentRuns() (:408) for the bonus level. Also
+   setSquareSize()/setScale() at level start. Wrap them in SwingUtilities.invokeLater.
+   Also: endGame() briefly sets player = null (SnakeGame.java:444), so a key press at that
+   moment throws a NullPointerException on the EDT. Assigning the new SnakeHead directly fixes it.
+
+=== LOW: edge cases and cleanup ===
+
+9) Finish automated packaging for debian, windows, and mac
+
+10) The editor's "Invalid title character" message never shows.
+    LevelEditor.java:391 calls CHARBLACKLIST.charAt(y), where y is the character itself and not
+    an index. It throws, the catch swallows it, and the user gets no feedback (the export is
+    still blocked). Use y directly. Empty titles are also allowed; they save as ".hlvl".
+
+11) A level length of 0 is still allowed.
+    LengthSpinner's minimum is now 0 (LevelEditor.java:175), which only blocks negative values.
+    A 0-second level ends on its first tick as a win. Use a minimum of 1.
+
+12) Startup still loops forever if the level folder can't be created.
+    Level.importFiles() calls itself whenever listFiles() returns null (Level.java:376). If the
+    data dir is read-only or is a regular file, the result is a StackOverflowError. It's an
+    Error, so catch(Exception) in importLevels() doesn't catch it. Retry once, then give up.
+
+13) The first Right/D press of each level is ignored.
+    A new SnakeHead starts with prevDirection = 3 (left; SnakeHead.java:18) but heads up, so
+    isValidDirection(1) rejects Right until the first move. Set prevDirection to match direction.
+
+14) Cleanup:
+    - SimpleReorderDemo.java sits in src/main, so it ships in the jar with its own main() and
+      fake Level class. Move it to archivedfiles/ or delete it.
+    - Sound.loop() (Sound.java:142) still has the busy-wait loop. Nothing calls it, so delete it
+      or rewrite it with clip.loop(Clip.LOOP_CONTINUOUSLY) and no while.
+    - Sound.verifyOgg() throws on data shorter than 4 bytes. It's caught, but check the length
+      first.
+    - If intro.ogg fails to load, Sound.clip stays null and introMusic.play() throws at startup.
+
+
+=== VERIFIED FIXED (rescan 2027-01-01) ===
+- Music busy-wait threads (play/resume) are gone.
+- A broken level no longer freezes the game screen (caught per level; see #5 for what's left).
+- Snake length can't go negative; getBonus div/0 is gone.
+- Null initials are blocked before saving.
+- Duplicate levels in a run share one Level object, so scores no longer clobber each other.
+- Level music Clips are closed after each level.
+- The high-score popup is built and shown on the EDT.
+- Snake start direction is reset every level.
+- The bonus level needs real scores (default bronze is now 2000).
+- The campaign regenerates when no default levels are left (see #2 and #12 for the gaps).
+- LizBody/Liz.png removed; tick timing now uses microseconds.
