@@ -172,7 +172,7 @@ public class LevelEditor extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         jPanel2.add(jLabel4, gridBagConstraints);
 
-        LengthSpinner.setModel(new javax.swing.SpinnerNumberModel());
+        LengthSpinner.setModel(new javax.swing.SpinnerNumberModel(0, 0, null, 1));
         LengthSpinner.setMinimumSize(new java.awt.Dimension(150, 30));
         LengthSpinner.setPreferredSize(new java.awt.Dimension(175, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
