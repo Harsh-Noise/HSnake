@@ -75,7 +75,9 @@ public class Level {
 
     public Level(File levelFile){
         //Called when importing lvls from filesystem
-        loadLevelFile(levelFile);
+        if(!loadLevelFile(levelFile)){
+            throw (new IllegalArgumentException());
+        }
     }
 
     public Level(String title, double length, int bpm, int upb, int size, int bombRate, int carRate, double burgerRate, double cherryRate, boolean liz, boolean tad, File oggFile) {
@@ -265,22 +267,22 @@ public class Level {
         }
     }
 
-    public final void loadLevelFile(File gameFile){
+    public final boolean loadLevelFile(File gameFile){
         if (gameFile == null || !gameFile.exists()) {
             System.out.println("[!!!] Settings file not found.");
-            return;
+            return false;
         }
 
         // Reading mirrors writing: File -> (unzip) -> DataInputStream
         try (DataInputStream dis = new DataInputStream(openLevelStream(gameFile))) {
             if (!dis.readUTF().equals("hlvl")) {
                 System.out.println("[???] Settings file is corrupted or unsupported.");
-                return;
+                return false;
             }
             int version = dis.readInt();
             if (version != 0 && version != HLVL_VERSION) {
                 System.out.println("[???] Unsupported hlvl version " + version);
-                return;
+                return false;
             }
 
             title = dis.readUTF();
@@ -307,9 +309,11 @@ public class Level {
             musicData = dis.readAllBytes();
             
             System.out.println("Reading file " + title + " file version " + version);
+            return true;
 
         } catch (IOException e) {
             System.out.println("[!!!] Error reading settings file. Invalid or possibly corrupted.");
+            return false;
         }
     }
 

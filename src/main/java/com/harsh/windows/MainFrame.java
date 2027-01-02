@@ -17,6 +17,9 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Objects;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
@@ -324,15 +327,24 @@ public class MainFrame extends javax.swing.JFrame {
         File[] levelFiles = Level.importFiles();
         int zeroCounter = 0;
         
-        allLevels = new Level[levelFiles.length];
+        //allLevels = new Level[levelFiles.length];
+        ArrayList importedLevels = new ArrayList<Level>();
         
-        for(int x = 0; x < levelFiles.length ; x++){
-            allLevels[x] = new Level(levelFiles[x]);
-            if(allLevels[x].getDefault() < 2){ //counts number of non default levels
-                zeroCounter++;
+        for(File file : levelFiles){
+            try{
+                Level newLevel = new Level(file);  //Should throw here if the level is corrupt, adding nothing to the arrayList
+                importedLevels.add(newLevel);
+                if(newLevel.getDefault() < 2){ //counts number of non default levels
+                    zeroCounter++;
+                }
+                //System.out.println("Audiodata length MainFrame.java/importLevels " + allLevels[x].getMusicData().length);
+            }catch(Exception e){
+                System.out.println("Could not import level from file " + file.getName());
+                e.printStackTrace();
             }
-            //System.out.println("Audiodata length MainFrame.java/importLevels " + allLevels[x].getMusicData().length);
         }
+        
+        allLevels = (Level[]) importedLevels.toArray();
         
         Level[] defaultLevels = new Level[levelFiles.length - zeroCounter];
         
