@@ -88,9 +88,9 @@ public class LevelBrowserPanel extends javax.swing.JPanel {
         }
         
         for(int x = 0; x < rootFrame.getAllLevels().length; x++){
-            System.out.println("Checking defaultness of level " + x + " " + rootFrame.getAllLevels()[x].getTitle());
+            //System.out.println("Checking defaultness of level " + x + " " + rootFrame.getAllLevels()[x].getTitle());
             if(rootFrame.getAllLevels()[x].getDefault() > 1){
-                System.out.println("Adding");
+                //System.out.println("Adding");
                 runModel.addElement(x);
             }
         }
