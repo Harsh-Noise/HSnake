@@ -1,21 +1,3 @@
 1) Remove nonfree audio (please don't sue me I don't have any money)
 2) Finish automated packaging for debian, windows, and mac
-3) Null check for levels on import from filesystem (Null in allLevels would crash)
-4) Investigate lag issues that build up over time (no way I added a memory leak to java smh)
-
-High: the game locks up or the computer slows down
-
-1. A broken level freezes the game screen for good. Sound(byte[]) passes the level's music data to new ByteArrayInputStream(...) (MainFrame.java:176). If a level has no music data, that throws an exception that nothing catches. The game thread dies, the intro music has already stopped, and you're stuck on the game screen with no way back. Three things can leave a level with no music:
-- Level editor: picking a file that isn't OGG, or using a title with / in it, makes saving fail. But LevelEditor.java:397 still adds the level to the menu, with no music.
-- A corrupted .hlvl file: the load error is caught at Level.java:313, but the half-filled level is still loaded and listed.
-- Item 4 below can corrupt a level file.
-
-Low: gameplay and edge cases
-
-9. The snake always starts by moving up. MainFrame.direction starts at 0 (up) and is never reset. On the first tick it overrides player.setDirection(3) (SnakeGame.java:142). Later levels start in whatever direction you were holding at the end of the last one.
-
-11. A level length of 0 is allowed. The editor's length spinner has no minimum, so a level can end on its first tick as a "win".
-
-12. The game crashes on startup if ~/.levels can't be created. For example, if it exists as a regular file, or home is read-only. getLevelFiles() then calls itself forever (Level.java:363). Also, if you delete the level files but keep the folder, the campaign never comes back, and the bonus unlocks because there are no levels left to check.
-
-13. Leftover code. LizBody is never created: Liz grows plain SnakeBody segments, so collision code 7 and Liz.png are never used and Liz's body looks the same as yours. Tick timing is also rounded down to a whole millisecond, so the game drifts about 0.3 s behind a 2-minute song.
+3) Investigate lag issues that build up over time (no way I added a memory leak to java smh)
