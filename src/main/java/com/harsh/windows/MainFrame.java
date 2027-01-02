@@ -172,6 +172,7 @@ public class MainFrame extends javax.swing.JFrame {
         
         for(Level level : currentRun){
             try{
+                direction = (0);
                 gamePanel1.getGraphicsPanel().setSquareSize(level.getSize());
                 gamePanel1.getGraphicsPanel().setScale();
                 game.setCurrentLevel(level);

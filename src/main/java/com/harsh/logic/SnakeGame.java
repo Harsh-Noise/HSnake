@@ -142,7 +142,6 @@ public class SnakeGame {
     
     public void addSnake(){
         player = new SnakeHead(currentLevel.getSize()/2, currentLevel.getSize()/2, rand, new BufferedImage[]{snakehead});
-        player.setDirection(3);
         entities.add(player);
     }
     
