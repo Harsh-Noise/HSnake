@@ -408,8 +408,8 @@ public class Level {
         return musicData;
     }
 
-    public int getDelay() {
-        return ((int) (1 / (bpm * upb * (1.0 / 60000.0))));
+    public long getDelay() {    //delay in microseconds
+        return ((long) (1 / (bpm * upb * (1.0 / 60000000.0))));
     }
 
     public int getBpm() {

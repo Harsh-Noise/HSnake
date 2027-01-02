@@ -212,7 +212,7 @@ public class MainFrame extends javax.swing.JFrame {
                     });
                     //System.out.println("Looping gameplay");
 
-                }, 0, delay, TimeUnit.MILLISECONDS);
+                }, 0, delay, TimeUnit.MICROSECONDS);
 
                 while (!thisFuture.isDone()) {
                     try {
