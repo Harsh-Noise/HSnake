@@ -67,7 +67,7 @@ public class MainFrame extends javax.swing.JFrame {
     public MainFrame() {
         importLevels();
         initComponents();
-        
+
         
         try {
             setIconImage(ImageIO.read(getClass().getResourceAsStream("/images/entity/SnakeHead.png")));
@@ -323,7 +323,14 @@ public class MainFrame extends javax.swing.JFrame {
     }
     
     private void importLevels(){
-        File[] levelFiles = Level.importFiles();
+        File[] levelFiles;
+        try{
+            levelFiles = Level.importFiles();
+        }catch(Exception e){
+            System.out.println("[!!!] Fatal exception loading levels. Send the following to Harsh:");
+            e.printStackTrace();
+            return;
+        }
         int zeroCounter = 0;
         
         //allLevels = new Level[levelFiles.length];
